@@ -1,0 +1,144 @@
+/* ==========================================
+   1. ГЛОБАЛЬНЫЕ СТИЛИ (Loader, Анимации, Скролл)
+   ========================================== */
+
+body {
+    font-size: 14px;
+}
+
+/* Спиннер загрузки */
+.loader {
+    width: 18px; height: 18px; 
+    border: 2px solid #fff; 
+    border-bottom-color: transparent; 
+    border-radius: 50%;
+    display: inline-block; 
+    box-sizing: border-box; 
+    animation: rotation 1s linear infinite;
+}
+@keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Скроллбар для таблицы на мобильных */
+.table-scroll::-webkit-scrollbar { height: 6px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.table-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+
+/* Плавность переключения темы */
+html { transition: background-color 0.2s ease, color 0.2s ease; }
+* { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+
+/* Анимация уведомлений (Toast) */
+@keyframes slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.animate-slide-in { animation: slide-in 0.3s ease-out; }
+
+
+/* ==========================================
+   2. ТЁМНАЯ ТЕМА (DARK MODE FIXES)
+   ========================================== */
+
+/* --- Таблица --- */
+
+/* Отключённые задания: тёмный фон вместо белого */
+.dark tr.opacity-60 {
+    background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+/* Hover на строках: тёмный фон */
+.dark tbody tr:hover {
+    background-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+/* --- Кнопки действий (Play, Edit, Delete) --- */
+.dark .inline-flex.rounded-md button {
+    background-color: #1e293b !important; /* slate-800 */
+    border-color: #334155 !important;     /* slate-700 */
+    color: #94a3b8 !important;            /* slate-400 */
+}
+
+.dark .inline-flex.rounded-md button:hover {
+    background-color: #334155 !important; /* slate-700 */
+    color: #60a5fa !important;            /* blue-400 */
+}
+
+/* Убираем лишнюю обводку у контейнера кнопок */
+.dark .inline-flex.rounded-md.shadow-sm {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Разделители между кнопками */
+.dark .divide-x > * + * {
+    border-left-color: #334155 !important;
+}
+
+/* --- Превью запусков --- */
+.dark #preview-runs .border-slate-100 {
+    border-color: #334155 !important; /* Мягкие линии */
+}
+
+.dark #preview-runs .text-slate-700 {
+    color: #cbd5e1 !important; /* Светлый текст */
+}
+
+.dark #preview-runs .text-brand-500 {
+    color: #60a5fa !important; /* Голубые иконки */
+}
+
+.dark #preview-runs .text-red-500 {
+    color: #f87171 !important; /* Красный текст ошибок */
+}
+
+/* --- Код расписания --- */
+.dark code.bg-slate-100 {
+    background-color: #334155 !important;
+    color: #93c5fd !important;
+}
+
+/* --- Поле поиска --- */
+.dark #search-jobs {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+.dark #search-jobs::placeholder {
+    color: #64748b !important;
+}
+
+/* --- Переключатели статуса (Toggle) --- */
+.dark .bg-slate-300 {
+    background-color: #475569 !important; /* slate-600 */
+}
+
+/* --- Модальные окна и браузер файлов --- */
+.dark .bg-slate-50 {
+    background-color: #1e293b !important;
+}
+.dark .bg-slate-50.px-4 {
+    background-color: #334155 !important;
+}
+
+/* --- Toast уведомления --- */
+.dark .bg-white.border-l-4 {
+    background-color: #1e293b !important;
+}
+
+
+/* ==========================================
+   3. КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ
+   ========================================== */
+
+/* Фикс: кнопка не схлопывается при смене темы */
+/* button[onclick="toggleTheme()"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999 !important; /* Поверх модалок */
+} */
+
+/* Логика иконок (через классы) */
+.theme-icon-moon { display: block; }
+.theme-icon-sun { display: none; }
+.dark .theme-icon-moon { display: none; }
+.dark .theme-icon-sun { display: block; }
